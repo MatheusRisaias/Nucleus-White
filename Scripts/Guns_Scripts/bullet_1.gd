@@ -1,5 +1,6 @@
 extends CharacterBody2D
 
+#Pistol - fácil
 @export var speed : float = 400.0
 
 var target_position

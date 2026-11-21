@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://bf52nc507wja8"]
+
+[ext_resource type="Script" uid="uid://1oxc6pjgiw6a" path="res://Scripts/Guns_Scripts/gun_3.gd" id="1_tekx7"]
+[ext_resource type="Texture2D" uid="uid://xi1fcv1vfxqi" path="res://Assets/Guns_Assets/Gun_1_Assets/Free - Gun.png" id="2_iit2w"]
+
+[node name="Gun_3" type="Node2D" unique_id=2026622597]
+scale = Vector2(0.7, 0.7)
+script = ExtResource("1_tekx7")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=304148951]
+modulate = Color(0.86910665, 0.1864456, 0.9999998, 1)
+scale = Vector2(2, 2)
+texture = ExtResource("2_iit2w")
+
+[node name="PosShoot" type="Marker2D" parent="." unique_id=1772665418]
+position = Vector2(15, 0)
+
+[node name="TimerShoot" type="Timer" parent="." unique_id=301256946]
+wait_time = 0.4
+one_shot = true
+
+[connection signal="timeout" from="TimerShoot" to="." method="_on_timer_timeout"]

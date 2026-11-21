@@ -11,3 +11,8 @@ texture = ExtResource("1_rdkoh")
 
 [node name="PosShoot" type="Marker2D" parent="." unique_id=1772665418]
 position = Vector2(15, 0)
+
+[node name="TimerShoot" type="Timer" parent="." unique_id=1326888902]
+one_shot = true
+
+[connection signal="timeout" from="TimerShoot" to="." method="_on_timer_shoot_timeout"]

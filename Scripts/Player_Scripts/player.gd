@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+var arma_atual: Node   # guarda a arma que está equipada
+
 var _move_speed : float = 200.0
 var _can_dash : bool = true
 var _dash : float = 550.0
@@ -18,9 +20,13 @@ func _physics_process(_delta: float) -> void:
 	move_player()
 	move_and_slide()
 
+func equipar_arma(cena_arma: PackedScene) -> void:
+	arma_atual = cena_arma.instantiate()
+	add_child(arma_atual)
+
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("shoot"):
-		get_node("Gun_1").shoot()
+		arma_atual.shoot()
 
 func move_player():
 	var direction = Input.get_vector("left_move","right_move","up_move","down_move")
@@ -39,7 +45,6 @@ func move_player():
 	if Input.is_action_just_pressed("dash_move") and _can_dash:
 		_move_speed += _dash
 		$TimerDash.start()
-
 
 func _on_timer_dash_timeout() -> void:
 	_move_speed -= _dash

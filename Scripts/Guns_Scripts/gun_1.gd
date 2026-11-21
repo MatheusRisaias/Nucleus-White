@@ -6,6 +6,7 @@ const BULLET_SCENE = preload("res://Scenes/Guns/bullet_1.tscn")
 
 @export var distancia: float = 18.0
 
+var can_shoot : bool = true
 
 func _process(delta: float) -> void:
 	angle_gun()
@@ -16,8 +17,10 @@ func shoot() -> void:
 	new_bullet.position = pos_Shoot.global_position
 	new_bullet.rotation = pos_Shoot.global_rotation
 	new_bullet.target_position = (get_global_mouse_position() - pos_Shoot.global_position).normalized()
-
-	GlobalData.arena.add_child(new_bullet)
+	if can_shoot:
+		can_shoot = false
+		GlobalData.arena.add_child(new_bullet)
+		$TimerShoot.start()
 	
 func angle_gun():
 	var mouse_position = get_global_mouse_position()
@@ -34,3 +37,7 @@ func angle_gun():
 		$Sprite2D.flip_v = false
 	else:
 		$Sprite2D.flip_v = true
+
+
+func _on_timer_shoot_timeout() -> void:
+	can_shoot = true
