@@ -24,6 +24,10 @@ GlobalData="*uid://dm6hjletxtwex"
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[global_group]
+
+Player="Meu jogador"
+
 [input]
 
 up_move={

@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://bvmiqyyh7d5yi" path="res://Scenes/Player_Scenes/player.tscn" id="2_ra5jo"]
 [ext_resource type="PackedScene" uid="uid://djx0x3c2low75" path="res://Scenes/Guns/gun_2.tscn" id="3_kcpg1"]
 [ext_resource type="PackedScene" uid="uid://bf52nc507wja8" path="res://Scenes/Guns/gun_3.tscn" id="4_csrox"]
+[ext_resource type="PackedScene" uid="uid://bwhyf1xf8nlju" path="res://Scenes/Boss_Scenes/boss_one.tscn" id="7_g2joa"]
 
 [node name="Arena" type="Node2D" unique_id=2050070621]
 script = ExtResource("1_1v1nj")
@@ -24,3 +25,6 @@ offset_left = 28.0
 offset_top = 61.0
 offset_right = 68.0
 offset_bottom = 84.0
+
+[node name="BossOne" parent="." unique_id=1149977681 instance=ExtResource("7_g2joa")]
+position = Vector2(379, 264)

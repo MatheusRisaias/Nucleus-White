@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://du8lpxw56mx6b"]
 
-[ext_resource type="Script" uid="uid://b7r8mjp0vq2e0" path="res://Scripts/Guns_Scripts/bullet_2.gd" id="1_ygx5i"]
+[ext_resource type="Script" uid="uid://duh0wk8m6dlo0" path="res://Scripts/Guns_Scripts/bullet_3.gd" id="1_ygx5i"]
 [ext_resource type="Texture2D" uid="uid://rpwt5npn1um7" path="res://Assets/Guns_Assets/Bullets.png" id="2_xmuy0"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_w1klc"]

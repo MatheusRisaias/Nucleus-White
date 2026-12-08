@@ -29,7 +29,7 @@ animations = [{
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_yjrm7"]
 radius = 9.0
 
-[node name="Player" type="CharacterBody2D" unique_id=789673704]
+[node name="Player" type="CharacterBody2D" unique_id=789673704 groups=["Player"]]
 script = ExtResource("1_nlwbb")
 
 [node name="Animacao" type="AnimatedSprite2D" parent="." unique_id=1603629720]
