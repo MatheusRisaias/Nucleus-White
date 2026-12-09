@@ -3,7 +3,7 @@ extends CharacterBody2D
 @export var speed : float = 200.0
 
 var target_position
-var despawn_time = 1.5
+var despawn_time = 3.0
 
 func _ready() -> void:
 	despawn()

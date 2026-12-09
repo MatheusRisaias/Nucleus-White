@@ -5,7 +5,6 @@ var arma_atual: Node   # guarda a arma que está equipada
 var _move_speed : float = 200.0
 var _can_dash : bool = true
 var _dash : float = 550.0
-
 func _ready() -> void:
 	pass # Replace with function body.
 	
@@ -29,9 +28,13 @@ func _input(event: InputEvent) -> void:
 		arma_atual.shoot()
 
 func move_player():
+	
 	var direction = Input.get_vector("left_move","right_move","up_move","down_move")
 	velocity = direction * _move_speed
-	
+	if velocity != Vector2.ZERO:
+		$Animacao.play("run")
+	else:
+		$Animacao.play("idle")
 	#essa variavel pega a posição global do mouse
 	var mouse_position = get_global_mouse_position()
 	#condição responsável para fazer o player virar
