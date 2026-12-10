@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cqudxvolk6ny7" path="res://Scripts/Boss_Scripts/boss_one.gd" id="1_gxddw"]
 [ext_resource type="Texture2D" uid="uid://duwbohkd6k840" path="res://Assets/mm-crawl.png" id="2_veb7c"]
+[ext_resource type="Texture2D" uid="uid://cth6iqy3vx7e" path="res://icon.svg" id="3_veb7c"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
 radius = 25.317978
@@ -70,6 +71,17 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": ExtResource("3_veb7c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_veb7c")
+}],
+"loop": 0,
+"name": &"preparing_attack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_jp1v7")
 }, {
 "duration": 1.0,
@@ -103,9 +115,8 @@ shape = SubResource("CircleShape2D_g4v7s")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=98760075]
 sprite_frames = SubResource("SpriteFrames_g4v7s")
-animation = &"run"
+animation = &"preparing_attack"
 autoplay = "idle"
-frame_progress = 0.62601125
 
 [node name="attack" type="Area2D" parent="." unique_id=1261604842]
 
