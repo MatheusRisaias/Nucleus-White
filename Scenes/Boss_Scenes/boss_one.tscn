@@ -130,5 +130,12 @@ debug_color = Color(0.9490501, 2.4065375e-06, 0.57773733, 0.41960785)
 shape = SubResource("CircleShape2D_57qmd")
 debug_color = Color(0.6881865, 0.4995736, 3.85046e-07, 0.41960785)
 
+[node name="Label" type="Label" parent="." unique_id=1706964746]
+offset_left = -19.0
+offset_top = -87.0
+offset_right = 21.0
+offset_bottom = -64.0
+text = "IDLE"
+
 [connection signal="body_entered" from="Range" to="." method="_on_range_body_entered"]
 [connection signal="body_exited" from="Range" to="." method="_on_range_body_exited"]

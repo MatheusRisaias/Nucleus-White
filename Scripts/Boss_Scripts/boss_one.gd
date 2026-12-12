@@ -3,29 +3,44 @@ extends CharacterBody2D
 @onready var player: CharacterBody2D = $"../Player"
 
 @export var speed := 100.0
+@export var far_distance := 265.0 #distancia do player
+@export var far_time_limit := 2.0 #segundos por fugir demais
+@export var idle_attack_time := 5.0 #segundos parado no IDLE com o player longe demais
 
 var state_time := 0.0
+var far_time := 0.0
 var can_follow : bool
 
 #controle de estado
 enum State {IDLE, FOLLOW, PREPARING, ATTACK_RANGE}
 var state := State.IDLE
+
 func _ready() -> void:
 	state = State.IDLE
 
 func _physics_process(delta: float) -> void:
-
 	move_and_slide()
-	
+	var distance = global_position.distance_to(player.global_position)
 	state_time += delta
 	
 	match state:
 		State.IDLE:
 			if state_time >= 1.0 and can_follow:
 				changeState(State.FOLLOW)
+			elif distance >= far_distance and state_time >= idle_attack_time:
+				#implementar um estado de frustado e depois vai pra PREPARING
+				changeState(State.PREPARING)
 		State.FOLLOW:
 			followPlayer()
-			if state_time >= 4.0:
+			
+			if distance >= far_distance:
+				far_time += delta
+			else:
+				far_time = 0.0
+
+			if far_time >= far_time_limit:
+				changeState(State.PREPARING)
+			elif state_time >= 4.0:
 				changeState(State.PREPARING)
 		State.PREPARING:
 			if state_time >= 2.0:#tempo da animação
@@ -47,7 +62,7 @@ func changeState(new_state):
 			$AnimatedSprite2D.play("preparing_attack")
 		State.ATTACK_RANGE:
 			print("ataque em área")
-	print(State.keys()[new_state])
+	$Label.text = State.keys()[state]
 
 #range de detectar jogador e começar a segui-lo
 func followPlayer():
