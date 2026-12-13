@@ -1,0 +1,143 @@
+[gd_scene format=3 uid="uid://bwhyf1xf8nlju"]
+
+[ext_resource type="Script" uid="uid://cqudxvolk6ny7" path="res://Scripts/Boss_Scripts/boss_one.gd" id="1_gxddw"]
+[ext_resource type="PackedScene" uid="uid://d2j50xe6vnrc1" path="res://Scenes/Boss_Scenes/bullet_boss_one.tscn" id="2_j23c4"]
+[ext_resource type="Texture2D" uid="uid://duwbohkd6k840" path="res://Assets/mm-crawl.png" id="2_veb7c"]
+[ext_resource type="Texture2D" uid="uid://cth6iqy3vx7e" path="res://icon.svg" id="3_veb7c"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
+radius = 25.317978
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j23c4"]
+atlas = ExtResource("2_veb7c")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6bu8f"]
+atlas = ExtResource("2_veb7c")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_44opp"]
+atlas = ExtResource("2_veb7c")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n3tvd"]
+atlas = ExtResource("2_veb7c")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b3akp"]
+atlas = ExtResource("2_veb7c")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jp1v7"]
+atlas = ExtResource("2_veb7c")
+region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aj8wg"]
+atlas = ExtResource("2_veb7c")
+region = Rect2(64, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d7mk6"]
+atlas = ExtResource("2_veb7c")
+region = Rect2(128, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mjw1g"]
+atlas = ExtResource("2_veb7c")
+region = Rect2(192, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v8kl8"]
+atlas = ExtResource("2_veb7c")
+region = Rect2(256, 64, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j23c4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6bu8f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_44opp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n3tvd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b3akp")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_veb7c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_veb7c")
+}],
+"loop": 0,
+"name": &"preparing_attack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jp1v7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aj8wg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d7mk6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mjw1g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v8kl8")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yf5fn"]
+radius = 99.00505
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_57qmd"]
+radius = 246.07317
+
+[node name="BossOne" type="CharacterBody2D" unique_id=1149977681]
+script = ExtResource("1_gxddw")
+bullet_boss_one_scene = ExtResource("2_j23c4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1021246283]
+shape = SubResource("CircleShape2D_g4v7s")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=98760075]
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+animation = &"preparing_attack"
+autoplay = "idle"
+
+[node name="attack" type="Area2D" parent="." unique_id=1261604842]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="attack" unique_id=399957763]
+shape = SubResource("CircleShape2D_yf5fn")
+debug_color = Color(0.9490501, 2.4065375e-06, 0.57773733, 0.41960785)
+
+[node name="Range" type="Area2D" parent="." unique_id=850584773]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Range" unique_id=1813507269]
+shape = SubResource("CircleShape2D_57qmd")
+debug_color = Color(0.6881865, 0.4995736, 3.85046e-07, 0.41960785)
+
+[node name="Label" type="Label" parent="." unique_id=1706964746]
+offset_left = -19.0
+offset_top = -87.0
+offset_right = 21.0
+offset_bottom = -64.0
+text = "IDLE"
+
+[connection signal="body_entered" from="Range" to="." method="_on_range_body_entered"]
+[connection signal="body_exited" from="Range" to="." method="_on_range_body_exited"]

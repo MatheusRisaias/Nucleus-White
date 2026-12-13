@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bwhyf1xf8nlju"]
 
 [ext_resource type="Script" uid="uid://cqudxvolk6ny7" path="res://Scripts/Boss_Scripts/boss_one.gd" id="1_gxddw"]
+[ext_resource type="PackedScene" uid="uid://d2j50xe6vnrc1" path="res://Scenes/Boss_Scenes/bullet_boss_one.tscn" id="2_j23c4"]
 [ext_resource type="Texture2D" uid="uid://duwbohkd6k840" path="res://Assets/mm-crawl.png" id="2_veb7c"]
 [ext_resource type="Texture2D" uid="uid://cth6iqy3vx7e" path="res://icon.svg" id="3_veb7c"]
 
@@ -109,6 +110,7 @@ radius = 246.07317
 
 [node name="BossOne" type="CharacterBody2D" unique_id=1149977681]
 script = ExtResource("1_gxddw")
+bullet_boss_one_scene = ExtResource("2_j23c4")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1021246283]
 shape = SubResource("CircleShape2D_g4v7s")
