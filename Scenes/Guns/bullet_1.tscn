@@ -35,6 +35,9 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
 size = Vector2(14, 9)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xglca"]
+size = Vector2(15, 11)
+
 [node name="Bullet_1" type="CharacterBody2D" unique_id=764466740]
 script = ExtResource("1_xglca")
 
@@ -46,3 +49,11 @@ frame_progress = 0.8405625
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=491917291]
 position = Vector2(-2, 0.5)
 shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1440155887]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1490285239]
+position = Vector2(-2.5, 0.5)
+shape = SubResource("RectangleShape2D_xglca")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

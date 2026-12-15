@@ -17,5 +17,7 @@ func despawn():
 	await get_tree().create_timer(despawn_time).timeout
 	queue_free()
 	
-	
-	
+
+func _on_area_2d_body_entered(body: Node2D) -> void:
+	if body.is_in_group("Enemies"):
+		queue_free()

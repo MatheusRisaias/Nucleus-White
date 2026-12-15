@@ -86,8 +86,7 @@ sprite_frames = SubResource("SpriteFrames_g4v7s")
 animation = &"run"
 frame_progress = 0.5122819
 
-[node name="Collision" type="CollisionShape2D" parent="." unique_id=981222709]
-visible = false
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=981222709 groups=["Player"]]
 position = Vector2(-1, 1)
 shape = SubResource("CapsuleShape2D_yjrm7")
 
@@ -99,5 +98,10 @@ one_shot = true
 wait_time = 1.5
 one_shot = true
 
+[node name="TimerInvencible" type="Timer" parent="." unique_id=1511994794]
+wait_time = 1.5
+one_shot = true
+
 [connection signal="timeout" from="TimerDash" to="." method="_on_timer_dash_timeout"]
 [connection signal="timeout" from="TimerNotDash" to="." method="_on_timer_not_dash_timeout"]
+[connection signal="timeout" from="TimerInvencible" to="." method="_on_timer_invencible_timeout"]

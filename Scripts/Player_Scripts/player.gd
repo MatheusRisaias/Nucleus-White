@@ -1,10 +1,14 @@
 extends CharacterBody2D
 
-var arma_atual: Node   # guarda a arma que está equipada
+signal lifes_player(count_lifes)
 
+var arma_atual : Node   # guarda a arma que está equipada
+var count_life := 3
+var invencible = false
 var _move_speed : float = 200.0
 var _can_dash : bool = true
-var _dash : float = 550.0
+var _dash : float = 580.0
+var can_damage : bool = true
 func _ready() -> void:
 	pass # Replace with function body.
 	
@@ -28,7 +32,6 @@ func _input(event: InputEvent) -> void:
 		arma_atual.shoot()
 
 func move_player():
-	
 	var direction = Input.get_vector("left_move","right_move","up_move","down_move")
 	velocity = direction * _move_speed
 	if velocity != Vector2.ZERO:
@@ -46,13 +49,30 @@ func move_player():
 	
 	#dash
 	if Input.is_action_just_pressed("dash_move") and _can_dash:
+		can_damage = false
 		_move_speed += _dash
 		$TimerDash.start()
+
+func take_damage():
+	count_life -= 1
+	lifes_player.emit(count_life)
+	can_damage = false
+	var tween = create_tween()
+	tween.set_loops(6)
+	tween.tween_property($Animacao, "modulate:a", 0.2, 0.125)
+	tween.tween_property($Animacao, "modulate:a", 1.0, 0.125)
+	$TimerInvencible.start()
+
 
 func _on_timer_dash_timeout() -> void:
 	_move_speed -= _dash
 	_can_dash = false
+	can_damage = true
 	$TimerNotDash.start()
 
 func _on_timer_not_dash_timeout() -> void:
 	_can_dash = true
+
+func _on_timer_invencible_timeout() -> void:
+	$Collision.disabled = false
+	can_damage = true

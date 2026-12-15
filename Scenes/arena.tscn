@@ -7,6 +7,10 @@
 [ext_resource type="PackedScene" uid="uid://djx0x3c2low75" path="res://Scenes/Guns/gun_2.tscn" id="3_kcpg1"]
 [ext_resource type="PackedScene" uid="uid://bf52nc507wja8" path="res://Scenes/Guns/gun_3.tscn" id="4_csrox"]
 [ext_resource type="PackedScene" uid="uid://bwhyf1xf8nlju" path="res://Scenes/Boss_Scenes/boss_one.tscn" id="7_g2joa"]
+[ext_resource type="Texture2D" uid="uid://b6w845ougi4k7" path="res://Assets/bottom_bg.png" id="8_cs8mb"]
+[ext_resource type="Script" uid="uid://cwxycdv15gwms" path="res://Scripts/Arena_Scripts/hud.gd" id="9_stc3i"]
+[ext_resource type="Texture2D" uid="uid://b3twh6lb3cfja" path="res://Assets/HUD/lifePlayer.png" id="10_iyva0"]
+[ext_resource type="Texture2D" uid="uid://dk0argq7q1awv" path="res://Assets/HUD/emptyLifePlayer.png" id="11_iyva0"]
 
 [node name="Arena" type="Node2D" unique_id=2050070621]
 script = ExtResource("1_1v1nj")
@@ -21,30 +25,72 @@ texture = ExtResource("1_lq7nq")
 position = Vector2(575, 384)
 
 [node name="Label" type="Label" parent="." unique_id=1000105046]
-offset_left = 28.0
-offset_top = 61.0
-offset_right = 68.0
-offset_bottom = 84.0
+offset_left = 996.0
+offset_top = 138.0
+offset_right = 1036.0
+offset_bottom = 161.0
+theme_override_colors/font_color = Color(1, 0.23529412, 1, 1)
 
 [node name="BossOne" parent="." unique_id=1149977681 instance=ExtResource("7_g2joa")]
 position = Vector2(379, 264)
 
-[node name="IconPistol" type="Sprite2D" parent="." unique_id=244438483]
+[node name="BottomBg" type="Sprite2D" parent="." unique_id=476889650]
 visible = false
-position = Vector2(42, 42)
-scale = Vector2(0.5, 0.5)
+position = Vector2(563, 583)
+scale = Vector2(1.1604695, 1)
+texture = ExtResource("8_cs8mb")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1380963839]
+script = ExtResource("9_stc3i")
+heart_full = ExtResource("10_iyva0")
+heart_empty = ExtResource("11_iyva0")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HUD" unique_id=564867150]
+offset_left = 36.0
+offset_top = 19.0
+offset_right = 92.0
+offset_bottom = 35.0
+size_flags_vertical = 4
+offset_transform_enabled = true
+offset_transform_scale = Vector2(2, 2)
+
+[node name="TextureRect" type="TextureRect" parent="HUD/HBoxContainer" unique_id=1210843512]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+offset_transform_enabled = true
+texture = ExtResource("10_iyva0")
+
+[node name="TextureRect2" type="TextureRect" parent="HUD/HBoxContainer" unique_id=2024502008]
+layout_mode = 2
+size_flags_vertical = 4
+offset_transform_scale = Vector2(2, 2)
+texture = ExtResource("10_iyva0")
+
+[node name="TextureRect3" type="TextureRect" parent="HUD/HBoxContainer" unique_id=2038241840]
+layout_mode = 2
+size_flags_vertical = 4
+offset_transform_scale = Vector2(2, 2)
+texture = ExtResource("10_iyva0")
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="HUD" unique_id=1034202732]
+offset_left = 1012.0
+offset_right = 1140.0
+offset_bottom = 128.0
+
+[node name="IconPistol" type="TextureRect" parent="HUD/HBoxContainer2" unique_id=744296041]
+visible = false
+modulate = Color(1, 0.21176471, 1, 1)
+layout_mode = 2
 texture = ExtResource("1_lq7nq")
 
-[node name="BazucaIcon" type="Sprite2D" parent="." unique_id=1941291830]
+[node name="BazucaIcon" type="TextureRect" parent="HUD/HBoxContainer2" unique_id=1722217145]
 visible = false
-modulate = Color(0.91764706, 0, 0.09019608, 1)
-position = Vector2(42, 42)
-scale = Vector2(0.5, 0.5)
+modulate = Color(0.011764706, 0.15294118, 1, 1)
+layout_mode = 2
 texture = ExtResource("1_lq7nq")
 
-[node name="KnifeIcon" type="Sprite2D" parent="." unique_id=1491999216]
+[node name="KnifeIcon" type="TextureRect" parent="HUD/HBoxContainer2" unique_id=179967597]
 visible = false
-modulate = Color(1, 0.36078432, 1, 1)
-position = Vector2(42, 42)
-scale = Vector2(0.5, 0.5)
+layout_mode = 2
 texture = ExtResource("1_lq7nq")

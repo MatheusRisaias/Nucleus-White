@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://cth6iqy3vx7e" path="res://icon.svg" id="3_veb7c"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
-radius = 25.317978
+radius = 45.044422
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_j23c4"]
 atlas = ExtResource("2_veb7c")
@@ -108,16 +108,16 @@ radius = 99.00505
 [sub_resource type="CircleShape2D" id="CircleShape2D_57qmd"]
 radius = 246.07317
 
-[node name="BossOne" type="CharacterBody2D" unique_id=1149977681]
+[node name="BossOne" type="CharacterBody2D" unique_id=1149977681 groups=["Enemies"]]
 script = ExtResource("1_gxddw")
 bullet_boss_one_scene = ExtResource("2_j23c4")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1021246283]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1021246283 groups=["Enemies"]]
 shape = SubResource("CircleShape2D_g4v7s")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=98760075]
 sprite_frames = SubResource("SpriteFrames_g4v7s")
-animation = &"preparing_attack"
+animation = &"idle"
 autoplay = "idle"
 
 [node name="attack" type="Area2D" parent="." unique_id=1261604842]
